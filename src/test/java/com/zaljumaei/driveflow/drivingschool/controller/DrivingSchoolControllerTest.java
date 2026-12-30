@@ -10,6 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.servlet.OAuth2ResourceServerAutoConfiguration;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -25,7 +26,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Test class for {@link DrivingSchoolController}.
  */
-@WebMvcTest(DrivingSchoolController.class)
+@WebMvcTest(excludeAutoConfiguration = OAuth2ResourceServerAutoConfiguration.class,
+        controllers = DrivingSchoolController.class)
 class DrivingSchoolControllerTest {
 
     @Autowired

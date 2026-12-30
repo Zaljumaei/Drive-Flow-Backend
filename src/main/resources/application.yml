@@ -1,9 +1,28 @@
+server:
+  port: 8081
+
 spring:
   profiles:
     active: h2
 
-
-
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUR_URI}
+  jpa:
+    open-in-view: false
+  config:
+    import: optional:file:./.env[.properties]
+driveflow:
+  keycloak:
+    admin:
+      base-url:  http://localhost:8080 #https://auth.driveflow.de # change this later.
+      realm: ${KEYCLOAK_REALM_NAME}
+      client-id: ${KEYCLOAK_ADMIN_CLIENT_ID}
+      client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
+      connect-timeout: 3s
+      read-timeout: 8s
 
 paging:
   page:

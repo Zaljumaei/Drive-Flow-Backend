@@ -1,6 +1,7 @@
 package com.zaljumaei.driveflow.drivingschool.controller;
 
 import com.zaljumaei.driveflow.common.Address;
+import com.zaljumaei.driveflow.drivingschool.dtos.CreateDrivingSchoolRequest;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolRequest;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolResponse;
 import com.zaljumaei.driveflow.drivingschool.service.DrivingSchoolService;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.servlet.OAuth2ResourceServerAutoConfiguration;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -33,7 +35,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * rather, it tests request mapping, HTTP status codes, JSON responses,
  * request deserialization, and delegation to the service layer.
  */
-@WebMvcTest(DrivingSchoolAdminController.class)
+@WebMvcTest(excludeAutoConfiguration = OAuth2ResourceServerAutoConfiguration.class,
+        controllers = DrivingSchoolAdminController.class)
 class DrivingSchoolAdminControllerTest {
 
     @Autowired
@@ -71,7 +74,7 @@ class DrivingSchoolAdminControllerTest {
 
     @Test
     void processShouldReturnResponseFromService() throws Exception {
-        when(drivingSchoolService.create(any(DrivingSchoolRequest.class)))
+        when(drivingSchoolService.create(any(CreateDrivingSchoolRequest.class)))
                 .thenReturn(drivingSchoolResponse);
 
         mockMvc.perform(post(BASE_URL +"/create")
@@ -81,7 +84,7 @@ class DrivingSchoolAdminControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.name").value("Bochum-Fahrschule"));
 
-        verify(drivingSchoolService).create(any(DrivingSchoolRequest.class));
+        verify(drivingSchoolService).create(any(CreateDrivingSchoolRequest.class));
 
     }
 

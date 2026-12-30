@@ -1,6 +1,5 @@
 package com.zaljumaei.driveflow.common;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.Data;
@@ -15,7 +14,6 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "paging.page")
 @Data
 public class PagingProps {
-
 
     private int drivingSchoolPageSize = 50;
 

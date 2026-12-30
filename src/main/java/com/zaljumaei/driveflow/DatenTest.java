@@ -43,8 +43,8 @@ public class DatenTest implements CommandLineRunner {
                 )).toList();
 
         TenantContext.setCurrentTenant("DEFAULT");
-        List<DrivingSchool> drSchools = requests.stream().map(drivingSchoolMapper::toDrivingSchool).toList();
-        drSchools.forEach(school -> drivingSchoolRepository.save(school));
+        //List<DrivingSchool> drSchools = requests.stream().map(drivingSchoolMapper::toDrivingSchool).toList();
+        //drSchools.forEach(school -> drivingSchoolRepository.save(school));
 
     }
 }

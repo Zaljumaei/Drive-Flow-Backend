@@ -7,15 +7,17 @@ import org.springframework.stereotype.Component;
 public class DrivingSchoolMapper {
 
     /**
-     * mapp request to new entity DrivingSchool
+     * Map request to new entity DrivingSchool.
+     *
      * @param drivingSchoolRequest
      * @return
      */
-    public DrivingSchool toDrivingSchool(DrivingSchoolRequest drivingSchoolRequest){
+    public DrivingSchool toDrivingSchool(CreateDrivingSchoolRequest drivingSchoolRequest){
         DrivingSchool drivingSchool = new DrivingSchool();
         drivingSchool.setName(drivingSchoolRequest.name());
         drivingSchool.setPhoneNumber(drivingSchoolRequest.phoneNumber());
         drivingSchool.setAddress(drivingSchoolRequest.address());
+        drivingSchool.setEmail(drivingSchoolRequest.email());
 
         return drivingSchool;
     }

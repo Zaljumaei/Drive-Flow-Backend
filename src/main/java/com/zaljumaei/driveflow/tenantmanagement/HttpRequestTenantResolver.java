@@ -12,8 +12,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-@Component
-@Order(Ordered.HIGHEST_PRECEDENCE)
+//@Component
+//@Order(Ordered.HIGHEST_PRECEDENCE) //todo this should disabled if jwtTenantFilter is active.
 public class HttpRequestTenantResolver extends OncePerRequestFilter {
 
     private static final String TENANT_HEADER_NAME = "X-Tenant-Id";
@@ -23,12 +23,13 @@ public class HttpRequestTenantResolver extends OncePerRequestFilter {
             "/swagger-ui",
             "/v3/api-docs",
             "/actuator/health",
-            "/api/admin"
+            "/api/admin",
+            "/api/auth"
     );
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        String path = request.getServletPath();
+        String path = request.getRequestURI().substring(request.getContextPath().length());
 
         return EXCLUDED_PATHS.stream()
                 .anyMatch(path::startsWith);
