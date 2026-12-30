@@ -86,3 +86,20 @@ VALUES
     ('stud-13', 'school-2', 'Jonas', 'Hartmann',    'jonas.h@t-online.de',  '+491755555555', 'inst-7', '2026-01-08 14:00:00', '2026-01-08 14:00:00'),
     ('stud-14', 'school-2', 'Clara', 'Lange',       'clara.lange@gmail.com','+491756666666', 'inst-7', '2026-01-08 14:05:00', '2026-01-08 14:05:00'),
     ('stud-15', 'school-2', 'Elias', 'Werner',      'elias.w@web.de',       '+491757777777', 'inst-7', '2026-01-08 14:10:00', '2026-01-08 14:10:00');
+
+/*INSERT INTO user_account (
+    id,
+    keycloak_user_id,
+    tenant_id,
+    role,
+    email,
+    active
+)
+VALUES (
+           CAST(RANDOM_UUID() AS VARCHAR),
+           '8ec94468-7c7b-46e8-b40a-acf007f67d13',
+           'school-1',
+           'SCHOOL_ADMIN',
+           'admin@driveflow.test',
+           TRUE
+       );*/

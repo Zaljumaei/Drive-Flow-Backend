@@ -27,6 +27,7 @@ public class TheoryLessonAttendance extends TenantScopedEntity {
     @JoinColumn(name = "theory_lesson_id")
     private TheoryLesson  theoryLesson;
 
+    @Enumerated(EnumType.STRING)
     private TheoryLessonStatus status;
 
     private LocalDateTime confirmedAt;

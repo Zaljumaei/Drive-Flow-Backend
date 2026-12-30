@@ -1,6 +1,7 @@
 package com.zaljumaei.driveflow.student.service;
 
 import com.zaljumaei.driveflow.common.PageResponse;
+import com.zaljumaei.driveflow.student.domain.Student;
 import com.zaljumaei.driveflow.student.dtos.CreateStudentRequest;
 import com.zaljumaei.driveflow.student.dtos.StudentResponse;
 import com.zaljumaei.driveflow.student.dtos.UpdateStudentRequest;
@@ -17,6 +18,8 @@ public interface StudentService {
     StudentResponse findById(String id);
 
     PageResponse<StudentResponse> findAll(int page);
+
+    Student findEntityById(String id);
 
     PageResponse<StudentResponse> findAllByLastOrFirstName(String name, int page);
 

@@ -106,6 +106,18 @@ public class StudentServiceImpl implements  StudentService {
     }
 
     /**
+     * Return the student entity by id.
+     *
+     * @param id the id of student.
+     * @return the student entity.
+     */
+    @Override
+    public Student findEntityById(String id) {
+        Student student = checkIfStudentExistById(id);
+        return student;
+    }
+
+    /**
      * Update existed student entity by checking if it existed,
      * then delegate the update operation to {@link StudentMapper}.
      * @param id The id of the student

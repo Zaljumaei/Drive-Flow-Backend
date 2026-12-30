@@ -2,6 +2,7 @@ package com.zaljumaei.driveflow.drivingschool.service;
 
 import com.zaljumaei.driveflow.common.Address;
 import com.zaljumaei.driveflow.drivingschool.domain.DrivingSchool;
+import com.zaljumaei.driveflow.drivingschool.dtos.CreateDrivingSchoolRequest;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolMapper;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolRequest;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolResponse;
@@ -34,10 +35,14 @@ class DrivingSchoolServiceImplTest {
     @Mock
     private DrivingSchoolMapper drivingSchoolMapper;
 
+    @Mock
+    private DrivingSchoolAdminOnboardingService onboardingService;
+
     @InjectMocks
     private DrivingSchoolServiceImpl drivingSchoolServiceImpl;
 
     private DrivingSchool testDrivingSchool;
+    private CreateDrivingSchoolRequest testCreateDrivingSchoolRequest;
     private DrivingSchoolRequest testDrivingSchoolRequest;
     private DrivingSchoolResponse testDrivingSchoolResponse;
 
@@ -50,8 +55,10 @@ class DrivingSchoolServiceImplTest {
                 .streetNumber("1")
                 .zip("44111").build();
 
+        this.testCreateDrivingSchoolRequest =
+                new CreateDrivingSchoolRequest("Max-Fahrschule", "admin@test.de","2314 9988", address);
         this.testDrivingSchoolRequest =
-                new DrivingSchoolRequest("Max-Fahrschule", "2314 9988", address);
+                new DrivingSchoolRequest("Max-Fahrschule","2314 9988", address);
 
         this.testDrivingSchool = new DrivingSchool();
         this.testDrivingSchool.setId("1");
@@ -73,10 +80,10 @@ class DrivingSchoolServiceImplTest {
         @DisplayName("Create DrivingSchool successfully when there is no one is already existed.")
         void shouldCreateDrivingSchoolSuccessfully() {
             //that is given
-            when(drivingSchoolRepository.findByName(testDrivingSchoolRequest.name()))
+            when(drivingSchoolRepository.findByName(testCreateDrivingSchoolRequest.name()))
                     .thenReturn(Optional.empty());
 
-            when(drivingSchoolMapper.toDrivingSchool(testDrivingSchoolRequest))
+            when(drivingSchoolMapper.toDrivingSchool(testCreateDrivingSchoolRequest))
                     .thenReturn(testDrivingSchool);
             when(drivingSchoolRepository.save(any(DrivingSchool.class)))
                     .thenReturn(testDrivingSchool);
@@ -84,34 +91,34 @@ class DrivingSchoolServiceImplTest {
                     .thenReturn(testDrivingSchoolResponse);
 
             //when
-           testDrivingSchoolResponse =  drivingSchoolServiceImpl.create(testDrivingSchoolRequest);
+           testDrivingSchoolResponse =  drivingSchoolServiceImpl.create(testCreateDrivingSchoolRequest);
 
             //then
             assertEquals(testDrivingSchoolResponse.name(),
-                    testDrivingSchoolRequest.name());
+                    testCreateDrivingSchoolRequest.name());
             assertEquals(testDrivingSchoolResponse.phoneNumber(),
-                    testDrivingSchoolRequest.phoneNumber());
+                    testCreateDrivingSchoolRequest.phoneNumber());
 
             verify(drivingSchoolRepository, times(1)).save(any(DrivingSchool.class));
             verify(drivingSchoolRepository, times(1))
-                    .findByName(testDrivingSchoolRequest.name());
+                    .findByName(testCreateDrivingSchoolRequest.name());
         }
 
         @Test
         @DisplayName("Throw Exception by creating a DrivingSchool when one is already existed.")
         void shouldThrowExceptionWhenDrivingSchoolExists() {
             //given
-            when(drivingSchoolRepository.findByName(DrivingSchoolServiceImplTest.this.testDrivingSchoolRequest.name()))
+            when(drivingSchoolRepository.findByName(DrivingSchoolServiceImplTest.this.testCreateDrivingSchoolRequest.name()))
                     .thenReturn(Optional.of(DrivingSchoolServiceImplTest.this.testDrivingSchool));
 
             //when and then
             final EntityExistsException existsException = assertThrows(EntityExistsException.class, () ->
-                DrivingSchoolServiceImplTest.this.drivingSchoolServiceImpl.create(DrivingSchoolServiceImplTest.this.testDrivingSchoolRequest));
+                DrivingSchoolServiceImplTest.this.drivingSchoolServiceImpl.create(DrivingSchoolServiceImplTest.this.testCreateDrivingSchoolRequest));
 
             assertNotNull(existsException);
             assertEquals("Driving school already exists", existsException.getMessage());
             verify(DrivingSchoolServiceImplTest.this.drivingSchoolRepository, times(1)).
-                    findByName(DrivingSchoolServiceImplTest.this.testDrivingSchoolRequest.name());
+                    findByName(DrivingSchoolServiceImplTest.this.testCreateDrivingSchoolRequest.name());
             verify(DrivingSchoolServiceImplTest.this.drivingSchoolRepository, times(0)).save(any(DrivingSchool.class));
             verifyNoInteractions(drivingSchoolMapper);
         }

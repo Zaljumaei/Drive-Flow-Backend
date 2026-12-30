@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import com.zaljumaei.driveflow.drivingschool.dtos.CreateDrivingSchoolRequest;
+import com.zaljumaei.driveflow.security.user.AccountProvisioningService;
 import com.zaljumaei.driveflow.drivingschool.domain.DrivingSchool;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolMapper;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolRequest;
@@ -25,19 +27,28 @@ public class DrivingSchoolServiceImpl implements DrivingSchoolService {
     private final DrivingSchoolRepository drivingSchoolRepository;
 
     private final DrivingSchoolMapper drivingSchoolMapper;
+    private final DrivingSchoolAdminOnboardingService schoolAdminOnboardingService;
 
     /**
-     * TODO Creating drivingSchool with same name should be later allowed (like same school but another branchOffice),it must be then compared if the address the same or not.
-     * Create new DrivingSchool entity and save it in the database after checking if there is not the same DrivingSchool .
+     * This methode allow system admin to create new driving school.
+     * It should create user account for this driving school,
+     * so the admin can log in to the system and manage his driving school.
      *
      * @param request the infos of drivingSchool to be created.
-     * @return
+     * @return the response of the drivingSchool after creating.
      */
     @Override
-    public DrivingSchoolResponse create(DrivingSchoolRequest request) {
+    public DrivingSchoolResponse create(CreateDrivingSchoolRequest request) {
         checkIfExistsByName(request.name());
+        log.info("Creating and saving drivingSchool.");
         DrivingSchool drivingSchool = this.drivingSchoolMapper.toDrivingSchool(request);
-        DrivingSchoolResponse drivingSchoolResponse = this.drivingSchoolMapper.toDrivingSchoolResponse(this.drivingSchoolRepository.save(drivingSchool));
+        this.drivingSchoolRepository.save(drivingSchool);
+
+        //Create Account for this drivingSchool.
+        this.schoolAdminOnboardingService.provisionAdmin(drivingSchool.getId());
+        log.info("Account for drivingSchool is created.");
+
+        DrivingSchoolResponse drivingSchoolResponse = this.drivingSchoolMapper.toDrivingSchoolResponse(drivingSchool);
         return drivingSchoolResponse;
     }
 
@@ -66,6 +77,14 @@ public class DrivingSchoolServiceImpl implements DrivingSchoolService {
     public DrivingSchoolResponse findById(String id) {
         DrivingSchool drivingSchool = checkIfExistsById(id);
         return this.drivingSchoolMapper.toDrivingSchoolResponse(drivingSchool);
+    }
+
+    /**
+     * Find drivingSchool entity by id.
+     */
+    @Override
+    public DrivingSchool findEntityById(String drivingSchoolId) {
+        return checkIfExistsById(drivingSchoolId);
     }
 
     /**
@@ -107,6 +126,9 @@ public class DrivingSchoolServiceImpl implements DrivingSchoolService {
     }
 
     //-------------------------------Helper Methods-------------------------------
+    //todo handle the case when two schools
+    // with the same name want to use the system, but they have different address.
+    // Maybe email and address should be different.
     /**
      * check if DrivingSchool exist by name, because we do not have id from request.
      * @param drivingSchoolName the name, which will search after it.

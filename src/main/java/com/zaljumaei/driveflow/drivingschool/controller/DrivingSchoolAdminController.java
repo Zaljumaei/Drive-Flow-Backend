@@ -1,6 +1,6 @@
 package com.zaljumaei.driveflow.drivingschool.controller;
 
-import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolRequest;
+import com.zaljumaei.driveflow.drivingschool.dtos.CreateDrivingSchoolRequest;
 import com.zaljumaei.driveflow.drivingschool.dtos.DrivingSchoolResponse;
 import com.zaljumaei.driveflow.drivingschool.service.DrivingSchoolService;
 import org.springframework.http.HttpStatus;
@@ -26,8 +26,8 @@ public class DrivingSchoolAdminController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<DrivingSchoolResponse> processDrivingSchool(@RequestBody DrivingSchoolRequest drivingSchoolRequest) {
-        DrivingSchoolResponse response = drivingSchoolService.create(drivingSchoolRequest);
+    public ResponseEntity<DrivingSchoolResponse> processDrivingSchool(@RequestBody CreateDrivingSchoolRequest createDrivingSchoolRequest) {
+        DrivingSchoolResponse response = drivingSchoolService.create(createDrivingSchoolRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
