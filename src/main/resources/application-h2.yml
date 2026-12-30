@@ -24,8 +24,9 @@ spring:
       enabled: true
       path: /h2-console
 
-  sql:
-    init:
-      mode: always
-      data-locations: classpath:data-h2.sql
+ # When the ddl-auto is 'create' remove the hashtag '#' to let the sql script be executed
+  #sql:
+    #init:
+     # mode: always
+      #data-locations: classpath:data-h2.sql
       #continue-on-error: true

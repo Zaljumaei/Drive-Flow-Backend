@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @SpringBootApplication
 @EnableConfigurationProperties(KeycloakAdminProperties.class)
-//@EnableJpaAuditing
+@EnableJpaAuditing
 public class DriveFlowApplication {
 
     public static void main(String[] args) {
